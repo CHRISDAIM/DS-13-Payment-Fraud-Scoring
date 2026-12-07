@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{background:#f4f8fb;color:#183041;margin:3rem auto;max-width:55rem;padding:0 1rem;font:16px system-ui}h1{font-size:2.4rem} details{background:#fff;border:1px solid #bbcbd8;border-radius:.5rem;padding:1rem;margin:.8rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:bold}a{color:#0d5a83}</style><title>Payment fraud scoring</title><main><p>CHRISDAIM · APPLIED DATA SCIENCE</p><h1>Payment fraud scoring</h1><p><a href="results.json">Download evaluation JSON</a></p><details open><summary>Split</summary><pre>&quot;Elapsed-second split, oldest 75% for training; 0.5% manual review capacity.&quot;</pre></details><details open><summary>Counts</summary><pre>{
+  &quot;fit&quot;: 170235,
+  &quot;calibration&quot;: 42559,
+  &quot;test&quot;: 70931,
+  &quot;test_positives&quot;: 93
+}</pre></details><details open><summary>Held Out Metrics</summary><pre>{
+  &quot;historical rate&quot;: {
+    &quot;average_precision&quot;: 0.0013111333549505858,
+    &quot;auroc&quot;: 0.5,
+    &quot;brier&quot;: 0.0013096395591292824,
+    &quot;log_loss&quot;: 0.010081749562631638,
+    &quot;review_slots&quot;: 354,
+    &quot;precision_at_capacity&quot;: 0.0013111333549505858,
+    &quot;recall_at_capacity&quot;: 0.0049907656736828745
+  },
+  &quot;calibrated logistic&quot;: {
+    &quot;average_precision&quot;: 0.6854000065470122,
+    &quot;auroc&quot;: 0.9700399245044046,
+    &quot;brier&quot;: 0.00069722368196083,
+    &quot;log_loss&quot;: 0.00346765983689206,
+    &quot;review_slots&quot;: 354,
+    &quot;precision_at_capacity&quot;: 0.2175141242937853,
+    &quot;recall_at_capacity&quot;: 0.8279569892473119
+  },
+  &quot;calibrated histogram boosting&quot;: {
+    &quot;average_precision&quot;: 0.10955367263851117,
+    &quot;auroc&quot;: 0.7617766055336924,
+    &quot;brier&quot;: 0.001187309398960171,
+    &quot;log_loss&quot;: 0.006994459663706993,
+    &quot;review_slots&quot;: 354,
+    &quot;precision_at_capacity&quot;: 0.1384180790960452,
+    &quot;recall_at_capacity&quot;: 0.5268817204301075
+  }
+}</pre></details><details open><summary>Boosting Slice Audit</summary><pre>{
+  &quot;(-inf, 10.0]&quot;: {
+    &quot;n&quot;: 26934,
+    &quot;positives&quot;: 55,
+    &quot;actual_rate&quot;: 0.002042028662656865,
+    &quot;predicted_rate&quot;: 0.000838276938049262,
+    &quot;selected_rate&quot;: 0.003044479097052053,
+    &quot;recall_at_global_capacity&quot;: 0.4909090909090909
+  },
+  &quot;(10.0, 100.0]&quot;: {
+    &quot;n&quot;: 30897,
+    &quot;positives&quot;: 15,
+    &quot;actual_rate&quot;: 0.0004854840275754928,
+    &quot;predicted_rate&quot;: 0.0009783598887893607,
+    &quot;selected_rate&quot;: 0.005210861895976956,
+    &quot;recall_at_global_capacity&quot;: 0.6666666666666666
+  },
+  &quot;(100.0, inf]&quot;: {
+    &quot;n&quot;: 13100,
+    &quot;positives&quot;: 23,
+    &quot;actual_rate&quot;: 0.0017557251908396946,
+    &quot;predicted_rate&quot;: 0.001327421613133918,
+    &quot;selected_rate&quot;: 0.008473282442748092,
+    &quot;recall_at_global_capacity&quot;: 0.5217391304347826
+  }
+}</pre></details><details open><summary>Exploratory Global Permutation Ap Drop</summary><pre>{
+  &quot;V10&quot;: 0.091089,
+  &quot;V14&quot;: 0.050964,
+  &quot;V1&quot;: 0.050159,
+  &quot;V4&quot;: 0.031489,
+  &quot;V12&quot;: 0.026006,
+  &quot;V7&quot;: 0.018959,
+  &quot;V18&quot;: 0.015642,
+  &quot;V8&quot;: 0.014102
+}</pre></details><details open><summary>Limitations</summary><pre>&quot;European card transactions, two days in 2013. No account IDs, delayed labels, or production event stream. One split is not evidence of sustained false-positive performance.&quot;</pre></details><details open><summary>Review Cost Sensitivity</summary><pre>[
+  {
+    &quot;assumed_review_cost&quot;: 1,
+    &quot;flagged_fraud_amount&quot;: 5411.33,
+    &quot;missed_fraud_amount&quot;: 5426.209999999999,
+    &quot;missed_amount_plus_review_cost&quot;: 5780.209999999999
+  },
+  {
+    &quot;assumed_review_cost&quot;: 5,
+    &quot;flagged_fraud_amount&quot;: 5411.33,
+    &quot;missed_fraud_amount&quot;: 5426.209999999999,
+    &quot;missed_amount_plus_review_cost&quot;: 7196.209999999999
+  },
+  {
+    &quot;assumed_review_cost&quot;: 10,
+    &quot;flagged_fraud_amount&quot;: 5411.33,
+    &quot;missed_fraud_amount&quot;: 5426.209999999999,
+    &quot;missed_amount_plus_review_cost&quot;: 8966.21
+  }
+]</pre></details><details open><summary>Cost Note</summary><pre>&quot;Fraud amount is a proxy; flagged fraud is not necessarily prevented, and review costs are illustrative assumptions.&quot;</pre></details></main></html>

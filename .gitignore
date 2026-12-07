@@ -1,0 +1,9 @@
+.cache/
+.venv/
+__pycache__/
+*.pkl
+*.joblib
+*.csv
+*.zip
+*.rds
+*.xls

@@ -1,0 +1,103 @@
+{
+  "split": "Elapsed-second split, oldest 75% for training; 0.5% manual review capacity.",
+  "counts": {
+    "fit": 170235,
+    "calibration": 42559,
+    "test": 70931,
+    "test_positives": 93
+  },
+  "held_out_metrics": {
+    "historical rate": {
+      "average_precision": 0.0013111333549505858,
+      "auroc": 0.5,
+      "brier": 0.0013096395591292824,
+      "log_loss": 0.010081749562631638,
+      "review_slots": 354,
+      "precision_at_capacity": 0.0013111333549505858,
+      "recall_at_capacity": 0.0049907656736828745
+    },
+    "calibrated logistic": {
+      "average_precision": 0.6854000065470122,
+      "auroc": 0.9700399245044046,
+      "brier": 0.00069722368196083,
+      "log_loss": 0.00346765983689206,
+      "review_slots": 354,
+      "precision_at_capacity": 0.2175141242937853,
+      "recall_at_capacity": 0.8279569892473119
+    },
+    "calibrated histogram boosting": {
+      "average_precision": 0.10955367263851117,
+      "auroc": 0.7617766055336924,
+      "brier": 0.001187309398960171,
+      "log_loss": 0.006994459663706993,
+      "review_slots": 354,
+      "precision_at_capacity": 0.1384180790960452,
+      "recall_at_capacity": 0.5268817204301075
+    }
+  },
+  "boosting_slice_audit": {
+    "(-inf, 10.0]": {
+      "n": 26934,
+      "positives": 55,
+      "actual_rate": 0.002042028662656865,
+      "predicted_rate": 0.000838276938049262,
+      "selected_rate": 0.003044479097052053,
+      "recall_at_global_capacity": 0.4909090909090909
+    },
+    "(10.0, 100.0]": {
+      "n": 30897,
+      "positives": 15,
+      "actual_rate": 0.0004854840275754928,
+      "predicted_rate": 0.0009783598887893607,
+      "selected_rate": 0.005210861895976956,
+      "recall_at_global_capacity": 0.6666666666666666
+    },
+    "(100.0, inf]": {
+      "n": 13100,
+      "positives": 23,
+      "actual_rate": 0.0017557251908396946,
+      "predicted_rate": 0.001327421613133918,
+      "selected_rate": 0.008473282442748092,
+      "recall_at_global_capacity": 0.5217391304347826
+    }
+  },
+  "exploratory_global_permutation_ap_drop": {
+    "V10": 0.091089,
+    "V14": 0.050964,
+    "V1": 0.050159,
+    "V4": 0.031489,
+    "V12": 0.026006,
+    "V7": 0.018959,
+    "V18": 0.015642,
+    "V8": 0.014102
+  },
+  "limitations": "European card transactions, two days in 2013. No account IDs, delayed labels, or production event stream. One split is not evidence of sustained false-positive performance.",
+  "review_cost_sensitivity": [
+    {
+      "assumed_review_cost": 1,
+      "flagged_fraud_amount": 5411.33,
+      "missed_fraud_amount": 5426.209999999999,
+      "missed_amount_plus_review_cost": 5780.209999999999
+    },
+    {
+      "assumed_review_cost": 5,
+      "flagged_fraud_amount": 5411.33,
+      "missed_fraud_amount": 5426.209999999999,
+      "missed_amount_plus_review_cost": 7196.209999999999
+    },
+    {
+      "assumed_review_cost": 10,
+      "flagged_fraud_amount": 5411.33,
+      "missed_fraud_amount": 5426.209999999999,
+      "missed_amount_plus_review_cost": 8966.21
+    }
+  ],
+  "cost_note": "Fraud amount is a proxy; flagged fraud is not necessarily prevented, and review costs are illustrative assumptions.",
+  "provenance": {
+    "fraud.csv": {
+      "url": "https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv",
+      "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+      "bytes": 150828752
+    }
+  }
+}
